@@ -1,6 +1,8 @@
 import random
 cards=["1","2","3","4","5","6","7","8","9","10","K","Q","J","A"]
 
+
+
 def card_worth(card):
     
     
@@ -14,6 +16,9 @@ def card_worth(card):
     
     return card
 
+def score_calc(cards):
+    score=sum(card_worth(i) for i in cards)
+    return score
 
 user=[]
 sys=[]
@@ -25,25 +30,27 @@ for i in range (2):
     sys.append(random.choice(cards))
 
 
-user_score=sum(card_worth(i) for i in user)
+user_score=score_calc(user)
 print(f"Your Cards {user} :  your score = {user_score}")
-sys_score=sum(card_worth(i) for i in sys)
+sys_score=score_calc(sys)
 print(f"Computer's Cards [{sys[0]}] :  computer's score = {card_worth(sys[0])}")
 
 choice=input("Do you want to 'Hit' or 'Pass' (H / P)").upper()
 
 if choice=="H":
     user.append(random.choice(cards))
-    user_score=sum(card_worth(i) for i in user)
+    user_score=score_calc(user)
     print(f"Your Cards {user} :  your score = {user_score}")
-    sys_score=sum(card_worth(i) for i in sys)
+    sys_score=score_calc(sys)
     print(f"Computer's Cards [{sys[0]}] :  computer's score = {card_worth(sys[0])}")
 
 elif choice=="P":
-    sys.append(random.choice(cards))
-    sys_score=sum(card_worth(i) for i in sys)
-    if sys_score<17:
+    sys_score=score_calc(sys)
+    while sys_score>17:
+        
         sys.append(random.choice(cards))
+        sys_score=score_calc(sys)
+    
 
 
 elif user_score > 21:
